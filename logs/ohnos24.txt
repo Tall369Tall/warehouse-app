@@ -1,0 +1,18 @@
+これから edge.py に length_m を追加し、edges.py の create_edge を getattr を使って安全に参照するようパッチします。Proceeding to apply the patches.
+
+Reviewed and updated edge.py and edges.py+9-5
+完了しました。修正内容と次の手順は以下です。
+
+ファイル: edge.py : MapEdgeBase に length_m: float | None = Field(default=None, gt=0) を追加し、MapEdgeUpdate にも length_m を許可しました。
+ファイル: edges.py : create_edge 内で getattr(payload, "length_m", None) を使って安全に参照するようにし、ペイロードの length_m を優先するロジックにしました。
+次の確認（ローカルで実行してください）:
+
+
+# backend を再起動cd C:\Users\81803\Documents\PDF\warehouse-app\backendpython -m uvicorn app.main:app --reload# （必要なら frontend も再起動）cd C:\Users\81803\Documents\PDF\warehouse-app\frontendnpm run dev
+確認項目:
+
+新規導線作成で HTTP 201 が返る（POST /api/projects/{id}/edges -> 201 Created）。
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m' が出ないこと。
+DB/ログに 500 が出ないこと。
+必要なら、再現手順を教えていただければこちらで追加確認・微調整します。どちらを優先しますか？ (例: warehouse_map.scale_ratio の DB 永続化、API バリデーション強化)
+

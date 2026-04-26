@@ -1,0 +1,509 @@
+進めましょう。
+ただし、直近の MapEditorPage.tsx がこちらで読めない状態になっているため、まずは 既存コードに追加・置換する形 で示します。最新版に合わせて完全差し替え版を作る場合は、MapEditorPage.tsx をもう一度アップロードしてください。
+
+今回は 円弧導線作成UI を追加します。
+
+実装する操作仕様
+円弧導線モード
+↓
+始点ノードをクリック
+↓
+終点ノードをクリック
+↓
+マップ上で制御点をクリック
+↓
+円弧導線を作成
+
+保存されるデータはこうです。
+
+{
+  "edge_type": "arc",
+  "control_x": 500,
+  "control_y": 200,
+  "curve_radius_m": 5.0,
+  "curve_speed_factor": 0.5,
+  "length_m": 35.0
+}
+1. mode に add_arc_edge を追加
+
+今このような型があるはずです。
+
+const [mode, setMode] = useState<
+  "add_node" | "add_edge" | "set_scale" | "pan"
+>("add_node");
+
+これに変更します。
+
+const [mode, setMode] = useState<
+  "add_node" | "add_edge" | "add_arc_edge" | "set_scale" | "pan"
+>("add_node");
+2. 円弧用 state を追加
+
+useState が並んでいる場所に追加してください。
+
+const [arcNodeIds, setArcNodeIds] = useState<number[]>([]);
+const [arcPreviewPoint, setArcPreviewPoint] = useState<{ x: number; y: number } | null>(null);
+3. MapEdge 型に円弧フィールドを追加
+
+type MapEdge = { ... } に、まだ無ければ追加してください。
+
+edge_type?: "straight" | "arc" | string | null;
+control_x?: number | null;
+control_y?: number | null;
+curve_radius_m?: number | null;
+curve_speed_factor?: number | null;
+4. 円弧計算関数を追加
+
+distance 関数の近くに追加してください。
+
+function quadraticPoint(
+  t: number,
+  p0: { x: number; y: number },
+  p1: { x: number; y: number },
+  p2: { x: number; y: number }
+) {
+  const oneMinusT = 1 - t;
+
+  return {
+    x:
+      oneMinusT * oneMinusT * p0.x +
+      2 * oneMinusT * t * p1.x +
+      t * t * p2.x,
+    y:
+      oneMinusT * oneMinusT * p0.y +
+      2 * oneMinusT * t * p1.y +
+      t * t * p2.y,
+  };
+}
+
+function approximateQuadraticLengthPx(
+  p0: { x: number; y: number },
+  p1: { x: number; y: number },
+  p2: { x: number; y: number },
+  steps = 32
+) {
+  let total = 0;
+  let prev = p0;
+
+  for (let i = 1; i <= steps; i += 1) {
+    const t = i / steps;
+    const current = quadraticPoint(t, p0, p1, p2);
+    total += distance(prev.x, prev.y, current.x, current.y);
+    prev = current;
+  }
+
+  return total;
+}
+
+function estimateCurveRadiusPx(
+  p0: { x: number; y: number },
+  p1: { x: number; y: number },
+  p2: { x: number; y: number }
+) {
+  const a = distance(p1.x, p1.y, p2.x, p2.y);
+  const b = distance(p0.x, p0.y, p2.x, p2.y);
+  const c = distance(p0.x, p0.y, p1.x, p1.y);
+
+  const area =
+    Math.abs(
+      p0.x * (p1.y - p2.y) +
+        p1.x * (p2.y - p0.y) +
+        p2.x * (p0.y - p1.y)
+    ) / 2;
+
+  if (area <= 0.0001) {
+    return Number.POSITIVE_INFINITY;
+  }
+
+  return (a * b * c) / (4 * area);
+}
+
+function calculateCurveSpeedFactor(radiusM: number) {
+  if (!Number.isFinite(radiusM) || radiusM <= 0) return 0.35;
+
+  if (radiusM < 2) return 0.35;
+  if (radiusM < 5) return 0.5;
+  if (radiusM < 10) return 0.7;
+  if (radiusM < 20) return 0.85;
+
+  return 1.0;
+}
+
+function buildArcPath(
+  fromNode: MapNode,
+  toNode: MapNode,
+  controlX: number,
+  controlY: number
+) {
+  return `M ${fromNode.x} ${fromNode.y} Q ${controlX} ${controlY} ${toNode.x} ${toNode.y}`;
+}
+5. 円弧導線作成関数を追加
+
+createEdge の近くに追加してください。
+
+const createArcEdge = async (
+  fromNodeId: number,
+  toNodeId: number,
+  controlPoint: { x: number; y: number }
+) => {
+  const fromNode = nodeLookup.get(fromNodeId);
+  const toNode = nodeLookup.get(toNodeId);
+
+  if (!fromNode || !toNode) {
+    setErrorMessage("円弧導線の始点または終点ノードを取得できません。");
+    return;
+  }
+
+  const p0 = { x: fromNode.x, y: fromNode.y };
+  const p1 = controlPoint;
+  const p2 = { x: toNode.x, y: toNode.y };
+
+  const curveLengthPx = approximateQuadraticLengthPx(p0, p1, p2);
+  const lengthM = curveLengthPx * scaleRatio;
+
+  const radiusPx = estimateCurveRadiusPx(p0, p1, p2);
+  const radiusM = Number.isFinite(radiusPx) ? radiusPx * scaleRatio : 999999;
+  const curveSpeedFactor = calculateCurveSpeedFactor(radiusM);
+
+  try {
+    setBusyMessage("円弧導線を作成しています...");
+    setErrorMessage("");
+
+    const response = await fetch(
+      `${API_BASE}/api/projects/${numericProjectId}/edges`,
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from_node_id: fromNodeId,
+          to_node_id: toNodeId,
+          direction_type: "bidirectional",
+          length_m: lengthM,
+          width_m: 1.0,
+          max_speed: 1.0,
+          capacity: 1,
+          penalty_weight: 1.0,
+          enabled: true,
+          edge_type: "arc",
+          control_x: controlPoint.x,
+          control_y: controlPoint.y,
+          curve_radius_m: radiusM,
+          curve_speed_factor: curveSpeedFactor,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`円弧導線作成失敗: HTTP ${response.status}`);
+    }
+
+    const createdEdge: MapEdge = await response.json();
+
+    setEdges((prev) => {
+      const exists = prev.some((edge) => edge.id === createdEdge.id);
+      if (exists) {
+        return prev.map((edge) =>
+          edge.id === createdEdge.id ? createdEdge : edge
+        );
+      }
+      return [...prev, createdEdge];
+    });
+
+    setArcNodeIds([]);
+    setArcPreviewPoint(null);
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "円弧導線の作成に失敗しました。";
+    setErrorMessage(message);
+  } finally {
+    setBusyMessage("");
+  }
+};
+6. handleNodeClick に円弧モードを追加
+
+handleNodeClick の中に、add_edge の処理とは別に追加します。
+
+if (mode === "add_arc_edge") {
+  setArcNodeIds((prev) => {
+    if (prev.includes(nodeId)) return prev;
+
+    if (prev.length >= 2) {
+      return [nodeId];
+    }
+
+    return [...prev, nodeId];
+  });
+
+  return;
+}
+
+配置イメージはこうです。
+
+const handleNodeClick = (
+  event: React.MouseEvent<SVGGElement>,
+  nodeId: number
+) => {
+  event.stopPropagation();
+
+  if (mode === "add_edge") {
+    // 既存の直線導線処理
+    return;
+  }
+
+  if (mode === "add_arc_edge") {
+    setArcNodeIds((prev) => {
+      if (prev.includes(nodeId)) return prev;
+
+      if (prev.length >= 2) {
+        return [nodeId];
+      }
+
+      return [...prev, nodeId];
+    });
+
+    return;
+  }
+
+  if (mode === "set_scale") {
+    // 既存のスケール選択処理
+    return;
+  }
+};
+7. handleCanvasClick に制御点クリック処理を追加
+
+handleCanvasClick の冒頭付近で、座標取得後に追加してください。
+
+if (mode === "add_arc_edge" && arcNodeIds.length === 2) {
+  const rawPoint = getMapPointFromMouse(event);
+  if (!rawPoint) return;
+
+  const controlPoint = {
+    x: rawPoint.x,
+    y: rawPoint.y,
+  };
+
+  void createArcEdge(arcNodeIds[0], arcNodeIds[1], controlPoint);
+  return;
+}
+
+注意点として、既存の add_node 処理より前に置いてください。
+そうしないと、制御点クリックがノード追加扱いになる可能性があります。
+
+8. handleCanvasMouseMove に円弧プレビューを追加
+
+handleCanvasMouseMove の中で、座標取得後に追加してください。
+
+if (mode === "add_arc_edge" && arcNodeIds.length === 2) {
+  setArcPreviewPoint({
+    x: point.x,
+    y: point.y,
+  });
+  return;
+}
+
+mode が違うときはプレビューを消す処理も入れておくと安全です。
+
+if (mode !== "add_arc_edge") {
+  setArcPreviewPoint(null);
+}
+9. SVG描画を円弧対応にする
+
+edges.map(...) の中で、現在 <line> を描画している部分を変更します。
+
+既存がこうなら：
+
+<line
+  x1={fromNode.x}
+  y1={fromNode.y}
+  x2={toNode.x}
+  y2={toNode.y}
+  stroke="#2563eb"
+  strokeWidth={4 / zoom}
+/>
+
+次のように分岐します。
+
+{edge.edge_type === "arc" &&
+edge.control_x != null &&
+edge.control_y != null ? (
+  <path
+    d={buildArcPath(fromNode, toNode, edge.control_x, edge.control_y)}
+    fill="none"
+    stroke="#9333ea"
+    strokeWidth={4 / zoom}
+    strokeLinecap="round"
+  />
+) : (
+  <line
+    x1={fromNode.x}
+    y1={fromNode.y}
+    x2={toNode.x}
+    y2={toNode.y}
+    stroke="#2563eb"
+    strokeWidth={4 / zoom}
+    strokeLinecap="round"
+  />
+)}
+
+ラベルも円弧用に少し変えると分かりやすいです。
+
+<text
+  x={
+    edge.edge_type === "arc" && edge.control_x != null
+      ? edge.control_x
+      : (fromNode.x + toNode.x) / 2
+  }
+  y={
+    edge.edge_type === "arc" && edge.control_y != null
+      ? edge.control_y - 8 / zoom
+      : (fromNode.y + toNode.y) / 2 - 6 / zoom
+  }
+  textAnchor="middle"
+  fontSize={12 / zoom}
+  fill={edge.edge_type === "arc" ? "#6b21a8" : "#1e3a8a"}
+  fontWeight="700"
+>
+  {edge.edge_type === "arc" ? `A${edge.id}` : `E${edge.id}`}
+</text>
+10. 円弧プレビューを描画
+
+SVG内の edges.map(...) の前あたりに追加してください。
+
+{mode === "add_arc_edge" &&
+  arcNodeIds.length === 2 &&
+  arcPreviewPoint &&
+  (() => {
+    const fromNode = nodeLookup.get(arcNodeIds[0]);
+    const toNode = nodeLookup.get(arcNodeIds[1]);
+
+    if (!fromNode || !toNode) return null;
+
+    const lengthPx = approximateQuadraticLengthPx(
+      { x: fromNode.x, y: fromNode.y },
+      arcPreviewPoint,
+      { x: toNode.x, y: toNode.y }
+    );
+
+    const radiusPx = estimateCurveRadiusPx(
+      { x: fromNode.x, y: fromNode.y },
+      arcPreviewPoint,
+      { x: toNode.x, y: toNode.y }
+    );
+
+    const radiusM = Number.isFinite(radiusPx)
+      ? radiusPx * scaleRatio
+      : 999999;
+
+    const speedFactor = calculateCurveSpeedFactor(radiusM);
+
+    return (
+      <g pointerEvents="none">
+        <path
+          d={buildArcPath(
+            fromNode,
+            toNode,
+            arcPreviewPoint.x,
+            arcPreviewPoint.y
+          )}
+          fill="none"
+          stroke="#9333ea"
+          strokeWidth={3 / zoom}
+          strokeDasharray={`${8 / zoom} ${6 / zoom}`}
+          strokeLinecap="round"
+        />
+
+        <circle
+          cx={arcPreviewPoint.x}
+          cy={arcPreviewPoint.y}
+          r={5 / zoom}
+          fill="#9333ea"
+        />
+
+        <text
+          x={arcPreviewPoint.x}
+          y={arcPreviewPoint.y - 12 / zoom}
+          textAnchor="middle"
+          fontSize={12 / zoom}
+          fill="#6b21a8"
+          fontWeight="700"
+        >
+          {(lengthPx * scaleRatio).toFixed(2)}m / 減速{speedFactor.toFixed(2)}
+        </text>
+      </g>
+    );
+  })()}
+11. 左ツールバーに円弧導線ボタンを追加
+
+モードボタンの場所に追加します。
+
+<button
+  onClick={() => {
+    setMode("add_arc_edge");
+    setSelectedNodeIds([]);
+    setScaleNodeIds([]);
+    setArcNodeIds([]);
+    setArcPreviewPoint(null);
+  }}
+  style={{
+    ...styles.modeButton,
+    ...(mode === "add_arc_edge" ? styles.modeButtonActive : {}),
+  }}
+>
+  円弧導線
+</button>
+
+さらに、状態表示もあると操作しやすいです。
+
+{mode === "add_arc_edge" && (
+  <div style={styles.selectionInfo}>
+    {arcNodeIds.length === 0 &&
+      "円弧導線: 始点ノードを選択してください。"}
+    {arcNodeIds.length === 1 &&
+      `円弧導線: 終点ノードを選択してください。始点 N${arcNodeIds[0]}`}
+    {arcNodeIds.length === 2 &&
+      `円弧導線: 制御点をマップ上でクリックしてください。N${arcNodeIds[0]} → N${arcNodeIds[1]}`}
+  </div>
+)}
+12. ノード選択色に円弧選択を反映
+
+ノード描画のところで、今こうなっている場合：
+
+const selected = selectedSet.has(node.id) || scaleNodeIds.includes(node.id);
+
+これに変更します。
+
+const selected =
+  selectedSet.has(node.id) ||
+  scaleNodeIds.includes(node.id) ||
+  arcNodeIds.includes(node.id);
+確認手順
+
+backend / frontend を起動した状態で、Map Editor を開きます。
+
+1. 「円弧導線」モードを選択
+2. 始点ノードをクリック
+3. 終点ノードをクリック
+4. マウスを動かすと紫色の円弧プレビューが出る
+5. 制御点にしたい場所でクリック
+6. 紫色の円弧導線が保存される
+7. シミュレーションでその円弧区間の移動時間が増える
+
+backendログでは、円弧作成時に以下が出ればOKです。
+
+POST /api/projects/1/edges HTTP/1.1" 201 Created
+
+Networkのpayloadにこれが入っていれば成功です。
+
+{
+  "edge_type": "arc",
+  "control_x": 500,
+  "control_y": 200,
+  "curve_speed_factor": 0.5
+}
+次の改善候補
+
+この実装で円弧作成はできます。
+次にやるなら、作成済み円弧の制御点ドラッグ編集 が一番実用的です。

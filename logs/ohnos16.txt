@@ -1,0 +1,353 @@
+INFO:     127.0.0.1:64629 - "OPTIONS /api/projects/1/edges/22 HTTP/1.1" 200 OK
+2026-04-26 17:39:16,592 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:16,593 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:16,593 INFO sqlalchemy.engine.Engine [cached since 7870s ago] {'project_id_1': 1, 'id_1': 22, 'param_1': 1}
+2026-04-26 17:39:16,595 INFO sqlalchemy.engine.Engine DELETE FROM map_edges WHERE map_edges.id = %(id)s
+2026-04-26 17:39:16,595 INFO sqlalchemy.engine.Engine [cached since 7870s ago] {'id': 22}
+2026-04-26 17:39:16,596 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:64629 - "DELETE /api/projects/1/edges/22 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:64629 - "OPTIONS /api/projects/1/edges/21 HTTP/1.1" 200 OK
+2026-04-26 17:39:18,430 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:18,431 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:18,431 INFO sqlalchemy.engine.Engine [cached since 7872s ago] {'project_id_1': 1, 'id_1': 21, 'param_1': 1}
+2026-04-26 17:39:18,433 INFO sqlalchemy.engine.Engine DELETE FROM map_edges WHERE map_edges.id = %(id)s
+2026-04-26 17:39:18,433 INFO sqlalchemy.engine.Engine [cached since 7872s ago] {'id': 21}
+2026-04-26 17:39:18,435 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:64629 - "DELETE /api/projects/1/edges/21 HTTP/1.1" 204 No Content
+2026-04-26 17:39:20,339 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:20,340 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:20,340 INFO sqlalchemy.engine.Engine [cached since 7863s ago] {'project_id_1': 1, 'id_1': 30, 'param_1': 1}
+2026-04-26 17:39:20,342 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE %(param_1)s = map_edges.from_node_id
+2026-04-26 17:39:20,342 INFO sqlalchemy.engine.Engine [cached since 7863s ago] {'param_1': 30}
+2026-04-26 17:39:20,346 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE %(param_1)s = map_edges.to_node_id
+2026-04-26 17:39:20,347 INFO sqlalchemy.engine.Engine [cached since 7863s ago] {'param_1': 30}
+2026-04-26 17:39:20,348 INFO sqlalchemy.engine.Engine DELETE FROM map_nodes WHERE map_nodes.id = %(id)s
+2026-04-26 17:39:20,348 INFO sqlalchemy.engine.Engine [cached since 7863s ago] {'id': 30}
+2026-04-26 17:39:20,349 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:64629 - "DELETE /api/projects/1/nodes/30 HTTP/1.1" 204 No Content
+2026-04-26 17:39:22,329 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:22,329 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:22,330 INFO sqlalchemy.engine.Engine [cached since 7865s ago] {'project_id_1': 1, 'id_1': 29, 'param_1': 1}
+2026-04-26 17:39:22,331 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE %(param_1)s = map_edges.from_node_id
+2026-04-26 17:39:22,331 INFO sqlalchemy.engine.Engine [cached since 7865s ago] {'param_1': 29}
+2026-04-26 17:39:22,332 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE %(param_1)s = map_edges.to_node_id
+2026-04-26 17:39:22,333 INFO sqlalchemy.engine.Engine [cached since 7865s ago] {'param_1': 29}
+2026-04-26 17:39:22,333 INFO sqlalchemy.engine.Engine DELETE FROM map_nodes WHERE map_nodes.id = %(id)s
+2026-04-26 17:39:22,334 INFO sqlalchemy.engine.Engine [cached since 7865s ago] {'id': 29}
+2026-04-26 17:39:22,335 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:64629 - "DELETE /api/projects/1/nodes/29 HTTP/1.1" 204 No Content
+2026-04-26 17:39:35,259 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:35,259 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:35,259 INFO sqlalchemy.engine.Engine [cached since 7865s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:39:35,261 INFO sqlalchemy.engine.Engine INSERT INTO map_nodes (project_id, node_type, name, x, y, capacity, service_time_sec) VALUES (%(project_id)s, %(node_type)s, %(name)s, %(x)s, %(y)s, %(capacity)s, %(service_time_sec)s) RETURNING map_nodes.id, map_nodes.created_at, map_nodes.updated_at
+2026-04-26 17:39:35,262 INFO sqlalchemy.engine.Engine [cached since 2707s ago] {'project_id': 1, 'node_type': 'waypoint', 'name': 'waypoint-2', 'x': 85.36585235595703, 'y': 393.34808349609375, 'capacity': 1, 'service_time_sec': 0}
+2026-04-26 17:39:35,263 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:39:35,264 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:35,265 INFO sqlalchemy.engine.Engine SELECT map_nodes.id, map_nodes.project_id, map_nodes.node_type, map_nodes.name, map_nodes.x, map_nodes.y, map_nodes.capacity, map_nodes.service_time_sec, map_nodes.created_at, map_nodes.updated_at 
+FROM map_nodes 
+WHERE map_nodes.id = %(pk_1)s
+2026-04-26 17:39:35,265 INFO sqlalchemy.engine.Engine [cached since 2707s ago] {'pk_1': 31}
+2026-04-26 17:39:35,266 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:51205 - "POST /api/projects/1/nodes HTTP/1.1" 201 Created
+2026-04-26 17:39:39,488 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:39,488 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:39,488 INFO sqlalchemy.engine.Engine [cached since 7869s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:39:39,490 INFO sqlalchemy.engine.Engine INSERT INTO map_nodes (project_id, node_type, name, x, y, capacity, service_time_sec) VALUES (%(project_id)s, %(node_type)s, %(name)s, %(x)s, %(y)s, %(capacity)s, %(service_time_sec)s) RETURNING map_nodes.id, map_nodes.created_at, map_nodes.updated_at
+2026-04-26 17:39:39,490 INFO sqlalchemy.engine.Engine [cached since 2711s ago] {'project_id': 1, 'node_type': 'waypoint', 'name': 'waypoint-3', 'x': 502.21728515625, 'y': 395.5653991699219, 'capacity': 1, 'service_time_sec': 0}
+2026-04-26 17:39:39,491 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:39:39,491 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:39,492 INFO sqlalchemy.engine.Engine SELECT map_nodes.id, map_nodes.project_id, map_nodes.node_type, map_nodes.name, map_nodes.x, map_nodes.y, map_nodes.capacity, map_nodes.service_time_sec, map_nodes.created_at, map_nodes.updated_at 
+FROM map_nodes 
+WHERE map_nodes.id = %(pk_1)s
+2026-04-26 17:39:39,492 INFO sqlalchemy.engine.Engine [cached since 2711s ago] {'pk_1': 32}
+2026-04-26 17:39:39,493 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:51205 - "POST /api/projects/1/nodes HTTP/1.1" 201 Created
+2026-04-26 17:39:42,920 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:42,920 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:42,920 INFO sqlalchemy.engine.Engine [cached since 7873s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:39:42,922 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:42,922 INFO sqlalchemy.engine.Engine [cached since 7873s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 17:39:42,923 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:42,924 INFO sqlalchemy.engine.Engine [cached since 7886s ago] {'project_id_1': 1, 'id_1': 18, 'param_1': 1}
+2026-04-26 17:39:42,925 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:42,925 INFO sqlalchemy.engine.Engine [cached since 7886s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 17:39:42,926 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 17:39:42,926 INFO sqlalchemy.engine.Engine [cached since 7873s ago] {'project_id_1': 1, 'from_node_id_1': 18, 'to_node_id_1': 31, 'from_node_id_2': 31, 'to_node_id_2': 18, 'param_1': 1}
+2026-04-26 17:39:42,928 INFO sqlalchemy.engine.Engine INSERT INTO map_edges (project_id, from_node_id, to_node_id, direction_type, length_m, width_m, max_speed, capacity, penalty_weight, enabled) VALUES (%(project_id)s, %(from_node_id)s, %(to_node_id)s, %(direction_type)s, %(length_m)s, %(width_m)s, %(max_speed)s, %(capacity)s, %(penalty_weight)s, %(enabled)s) RETURNING map_edges.id, map_edges.created_at, map_edges.updated_at
+2026-04-26 17:39:42,928 INFO sqlalchemy.engine.Engine [cached since 7873s ago] {'project_id': 1, 'from_node_id': 18, 'to_node_id': 31, 'direction_type': 'bidirectional', 'length_m': 15.418272061351855, 'width_m': 1.0, 'max_speed': 1.0, 'capacity': 1, 'penalty_weight': 1.0, 'enabled': True}
+2026-04-26 17:39:42,931 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:39:42,932 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:42,933 INFO sqlalchemy.engine.Engine SELECT map_edges.id, map_edges.project_id, map_edges.from_node_id, map_edges.to_node_id, map_edges.direction_type, map_edges.length_m, map_edges.width_m, map_edges.max_speed, map_edges.capacity, map_edges.penalty_weight, map_edges.enabled, map_edges.created_at, map_edges.updated_at 
+FROM map_edges 
+WHERE map_edges.id = %(pk_1)s
+2026-04-26 17:39:42,933 INFO sqlalchemy.engine.Engine [cached since 7873s ago] {'pk_1': 23}
+2026-04-26 17:39:42,935 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:51205 - "POST /api/projects/1/edges HTTP/1.1" 201 Created
+2026-04-26 17:39:58,189 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:58,189 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:39:58,189 INFO sqlalchemy.engine.Engine [cached since 7901s ago] {'project_id_1': 1, 'id_1': 18, 'param_1': 1}
+2026-04-26 17:39:58,190 INFO sqlalchemy.engine.Engine UPDATE map_nodes SET x=%(x)s, y=%(y)s, updated_at=now() WHERE map_nodes.id = %(map_nodes_id)s
+2026-04-26 17:39:58,191 INFO sqlalchemy.engine.Engine [cached since 99.12s ago] {'x': 86.47449493408203, 'y': 88.47005462646484, 'map_nodes_id': 18}
+2026-04-26 17:39:58,191 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:39:58,192 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:39:58,193 INFO sqlalchemy.engine.Engine SELECT map_nodes.id, map_nodes.project_id, map_nodes.node_type, map_nodes.name, map_nodes.x, map_nodes.y, map_nodes.capacity, map_nodes.service_time_sec, map_nodes.created_at, map_nodes.updated_at 
+FROM map_nodes 
+WHERE map_nodes.id = %(pk_1)s
+2026-04-26 17:39:58,193 INFO sqlalchemy.engine.Engine [cached since 2730s ago] {'pk_1': 18}
+2026-04-26 17:39:58,194 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:59651 - "PUT /api/projects/1/nodes/18 HTTP/1.1" 200 OK
+2026-04-26 17:40:06,631 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:06,632 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:40:06,632 INFO sqlalchemy.engine.Engine [cached since 7896s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:40:06,633 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:40:06,633 INFO sqlalchemy.engine.Engine [cached since 7896s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 17:40:06,634 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:40:06,634 INFO sqlalchemy.engine.Engine [cached since 7910s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 17:40:06,635 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:40:06,635 INFO sqlalchemy.engine.Engine [cached since 7910s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 17:40:06,636 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 17:40:06,637 INFO sqlalchemy.engine.Engine [cached since 7896s ago] {'project_id_1': 1, 'from_node_id_1': 31, 'to_node_id_1': 32, 'from_node_id_2': 32, 'to_node_id_2': 31, 'param_1': 1}
+2026-04-26 17:40:06,638 INFO sqlalchemy.engine.Engine INSERT INTO map_edges (project_id, from_node_id, to_node_id, direction_type, length_m, width_m, max_speed, capacity, penalty_weight, enabled) VALUES (%(project_id)s, %(from_node_id)s, %(to_node_id)s, %(direction_type)s, %(length_m)s, %(width_m)s, %(max_speed)s, %(capacity)s, %(penalty_weight)s, %(enabled)s) RETURNING map_edges.id, map_edges.created_at, map_edges.updated_at
+2026-04-26 17:40:06,638 INFO sqlalchemy.engine.Engine [cached since 7896s ago] {'project_id': 1, 'from_node_id': 31, 'to_node_id': 32, 'direction_type': 'bidirectional', 'length_m': 20.84286649650514, 'width_m': 1.0, 'max_speed': 1.0, 'capacity': 1, 'penalty_weight': 1.0, 'enabled': True}
+2026-04-26 17:40:06,639 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:40:06,640 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:06,640 INFO sqlalchemy.engine.Engine SELECT map_edges.id, map_edges.project_id, map_edges.from_node_id, map_edges.to_node_id, map_edges.direction_type, map_edges.length_m, map_edges.width_m, map_edges.max_speed, map_edges.capacity, map_edges.penalty_weight, map_edges.enabled, map_edges.created_at, map_edges.updated_at 
+FROM map_edges 
+WHERE map_edges.id = %(pk_1)s
+2026-04-26 17:40:06,640 INFO sqlalchemy.engine.Engine [cached since 7896s ago] {'pk_1': 24}
+2026-04-26 17:40:06,644 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:50336 - "POST /api/projects/1/edges HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64114 - "OPTIONS /api/projects/1/nodes/32 HTTP/1.1" 200 OK
+2026-04-26 17:40:14,070 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:14,070 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:40:14,070 INFO sqlalchemy.engine.Engine [cached since 7917s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 17:40:14,071 INFO sqlalchemy.engine.Engine UPDATE map_nodes SET y=%(y)s, updated_at=now() WHERE map_nodes.id = %(map_nodes_id)s
+2026-04-26 17:40:14,071 INFO sqlalchemy.engine.Engine [cached since 87.56s ago] {'y': 392.23944091796875, 'map_nodes_id': 32}
+2026-04-26 17:40:14,072 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:40:14,077 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:14,077 INFO sqlalchemy.engine.Engine SELECT map_nodes.id, map_nodes.project_id, map_nodes.node_type, map_nodes.name, map_nodes.x, map_nodes.y, map_nodes.capacity, map_nodes.service_time_sec, map_nodes.created_at, map_nodes.updated_at 
+FROM map_nodes 
+WHERE map_nodes.id = %(pk_1)s
+2026-04-26 17:40:14,078 INFO sqlalchemy.engine.Engine [cached since 2746s ago] {'pk_1': 32}
+2026-04-26 17:40:14,079 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:64114 - "PUT /api/projects/1/nodes/32 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55255 - "OPTIONS /api/projects/1/edges/23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60801 - "OPTIONS /api/projects/1/edges/24 HTTP/1.1" 200 OK
+2026-04-26 17:40:48,184 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:48,185 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:40:48,185 INFO sqlalchemy.engine.Engine [cached since 7962s ago] {'project_id_1': 1, 'id_1': 23, 'param_1': 1}
+2026-04-26 17:40:48,186 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:48,186 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:40:48,187 INFO sqlalchemy.engine.Engine [cached since 7962s ago] {'project_id_1': 1, 'id_1': 24, 'param_1': 1}
+2026-04-26 17:40:48,187 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:40:48,188 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:48,188 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 17:40:48,188 INFO sqlalchemy.engine.Engine SELECT map_edges.id, map_edges.project_id, map_edges.from_node_id, map_edges.to_node_id, map_edges.direction_type, map_edges.length_m, map_edges.width_m, map_edges.max_speed, map_edges.capacity, map_edges.penalty_weight, map_edges.enabled, map_edges.created_at, map_edges.updated_at 
+FROM map_edges 
+WHERE map_edges.id = %(pk_1)s
+2026-04-26 17:40:48,188 INFO sqlalchemy.engine.Engine [cached since 7938s ago] {'pk_1': 23}
+2026-04-26 17:40:48,189 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:40:48,189 INFO sqlalchemy.engine.Engine SELECT map_edges.id, map_edges.project_id, map_edges.from_node_id, map_edges.to_node_id, map_edges.direction_type, map_edges.length_m, map_edges.width_m, map_edges.max_speed, map_edges.capacity, map_edges.penalty_weight, map_edges.enabled, map_edges.created_at, map_edges.updated_at 
+FROM map_edges 
+WHERE map_edges.id = %(pk_1)s
+2026-04-26 17:40:48,189 INFO sqlalchemy.engine.Engine [cached since 7938s ago] {'pk_1': 24}
+2026-04-26 17:40:48,191 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 17:40:48,191 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55255 - "PUT /api/projects/1/edges/23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60801 - "PUT /api/projects/1/edges/24 HTTP/1.1" 200 OK
+2026-04-26 17:41:10,490 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:10,491 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:10,492 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:10,493 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:10,493 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:10,493 INFO sqlalchemy.engine.Engine [cached since 7960s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:10,493 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:10,493 INFO sqlalchemy.engine.Engine [cached since 7960s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:10,494 INFO sqlalchemy.engine.Engine [cached since 7960s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:10,494 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s ORDER BY map_nodes.id ASC
+2026-04-26 17:41:10,495 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s ORDER BY map_edges.id ASC
+2026-04-26 17:41:10,495 INFO sqlalchemy.engine.Engine [cached since 7926s ago] {'project_id_1': 1}
+2026-04-26 17:41:10,496 INFO sqlalchemy.engine.Engine [cached since 7926s ago] {'project_id_1': 1}
+2026-04-26 17:41:10,496 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53323 - "GET /api/projects/1 HTTP/1.1" 200 OK
+2026-04-26 17:41:10,498 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 17:41:10,499 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:54987 - "GET /api/projects/1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60929 - "GET /api/projects/1/edges HTTP/1.1" 200 OK
+2026-04-26 17:41:11,069 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:11,070 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:11,070 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:11,070 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:11,070 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:11,070 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:11,070 INFO sqlalchemy.engine.Engine [cached since 7961s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:11,070 INFO sqlalchemy.engine.Engine [cached since 7961s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:11,071 INFO sqlalchemy.engine.Engine [cached since 7961s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:11,072 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s ORDER BY map_edges.id ASC
+2026-04-26 17:41:11,073 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s ORDER BY map_nodes.id ASC
+2026-04-26 17:41:11,073 INFO sqlalchemy.engine.Engine [cached since 7927s ago] {'project_id_1': 1}
+2026-04-26 17:41:11,073 INFO sqlalchemy.engine.Engine [cached since 7927s ago] {'project_id_1': 1}
+2026-04-26 17:41:11,074 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:60929 - "GET /api/projects/1 HTTP/1.1" 200 OK
+2026-04-26 17:41:11,077 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 17:41:11,077 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53323 - "GET /api/projects/1/edges HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54987 - "GET /api/projects/1/nodes HTTP/1.1" 200 OK
+2026-04-26 17:41:12,827 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:12,828 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:12,828 INFO sqlalchemy.engine.Engine [cached since 7963s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:12,829 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:12,830 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:12,830 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:12,830 INFO sqlalchemy.engine.Engine [cached since 7963s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:12,832 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:12,833 INFO sqlalchemy.engine.Engine [cached since 7963s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:12,835 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s ORDER BY map_nodes.id ASC
+2026-04-26 17:41:12,835 INFO sqlalchemy.engine.Engine [cached since 7928s ago] {'project_id_1': 1}
+2026-04-26 17:41:12,836 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s ORDER BY map_edges.id ASC
+2026-04-26 17:41:12,837 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 17:41:12,837 INFO sqlalchemy.engine.Engine [cached since 7928s ago] {'project_id_1': 1}
+INFO:     127.0.0.1:54987 - "GET /api/projects/1 HTTP/1.1" 200 OK
+2026-04-26 17:41:12,841 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 17:41:12,841 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53323 - "GET /api/projects/1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60929 - "GET /api/projects/1/edges HTTP/1.1" 200 OK
+2026-04-26 17:41:12,844 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:12,844 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:12,844 INFO sqlalchemy.engine.Engine [cached since 7963s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:12,848 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:12,848 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:12,849 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 17:41:12,850 INFO sqlalchemy.engine.Engine [cached since 7963s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:12,850 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 17:41:12,850 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 17:41:12,850 INFO sqlalchemy.engine.Engine [cached since 7963s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 17:41:12,852 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s ORDER BY map_nodes.id ASC
+2026-04-26 17:41:12,853 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s ORDER BY map_edges.id ASC
+INFO:     127.0.0.1:54987 - "GET /api/projects/1 HTTP/1.1" 200 OK
+2026-04-26 17:41:12,853 INFO sqlalchemy.engine.Engine [cached since 7928s ago] {'project_id_1': 1}
+2026-04-26 17:41:12,854 INFO sqlalchemy.engine.Engine [cached since 7928s ago] {'project_id_1': 1}
+2026-04-26 17:41:12,857 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 17:41:12,858 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:60929 - "GET /api/projects/1/edges HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53323 - "GET /api/projects/1/nodes HTTP/1.1" 200 OK

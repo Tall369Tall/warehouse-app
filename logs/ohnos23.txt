@@ -1,0 +1,92 @@
+原因は確定です。
+edges.py では payload.length_m を読みに行っていますが、MapEdgeCreate スキーマに length_m が定義されていません。ログにもそのまま出ています。
+
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m'
+修正するファイル
+backend/app/schemas/edge.py
+
+MapEdgeCreate に length_m を追加してください。
+
+修正例
+
+edge.py の中に、おそらくこのようなクラスがあります。
+
+class MapEdgeCreate(BaseModel):
+    from_node_id: int
+    to_node_id: int
+    direction_type: str = "bidirectional"
+    width_m: float = 1.0
+    max_speed: float = 1.0
+    capacity: int = 1
+    penalty_weight: float = 1.0
+    enabled: bool = True
+
+これをこうします。
+
+class MapEdgeCreate(BaseModel):
+    from_node_id: int
+    to_node_id: int
+    direction_type: str = "bidirectional"
+    length_m: float | None = None
+    width_m: float = 1.0
+    max_speed: float = 1.0
+    capacity: int = 1
+    penalty_weight: float = 1.0
+    enabled: bool = True
+
+もし MapEdgeBase がある構成なら、そこに追加してもOKです。
+
+class MapEdgeBase(BaseModel):
+    from_node_id: int
+    to_node_id: int
+    direction_type: str = "bidirectional"
+    length_m: float | None = None
+    width_m: float = 1.0
+    max_speed: float = 1.0
+    capacity: int = 1
+    penalty_weight: float = 1.0
+    enabled: bool = True
+念のため edges.py も安全化
+
+backend/app/api/routers/edges.py の payload.length_m を直接読む部分を、より安全にします。
+
+payload_length_m = getattr(payload, "length_m", None)
+
+そしてこの部分：
+
+if payload.length_m is not None and payload.length_m > 0:
+    length_m = payload.length_m
+else:
+    length_m = _calculate_length_m(from_node, to_node, warehouse_map.scale_ratio)
+
+をこれに変更します。
+
+payload_length_m = getattr(payload, "length_m", None)
+
+if payload_length_m is not None and payload_length_m > 0:
+    length_m = payload_length_m
+else:
+    length_m = _calculate_length_m(from_node, to_node, warehouse_map.scale_ratio)
+
+さらに上の判定も、これに変更してください。
+
+payload_length_m = getattr(payload, "length_m", None)
+
+if (not warehouse_map or warehouse_map.scale_ratio is None) and (
+    payload_length_m is None or payload_length_m <= 0
+):
+    raise HTTPException(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        detail="Warehouse map scale is not set.",
+    )
+修正後に再起動
+cd C:\Users\81803\Documents\PDF\warehouse-app\backend
+python -m uvicorn app.main:app --reload
+
+その後、導線を追加してください。
+
+成功すればログはこうなります。
+
+POST /api/projects/1/edges HTTP/1.1" 201 Created
+
+500 Internal Server Error が消えればOKです。

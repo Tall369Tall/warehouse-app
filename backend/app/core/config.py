@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     )
 
     UPLOAD_DIR: str = "uploads"
+    # Automatic duplicate edge cleanup
+    AUTO_CLEAN_DUPLICATES: bool = False
+    # Interval in seconds for automatic duplicate cleanup when enabled
+    DUPLICATE_CLEAN_INTERVAL_SECONDS: int = 3600
 
     model_config = SettingsConfigDict(
         env_file=".env",

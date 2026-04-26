@@ -1,0 +1,520 @@
+はい、自動削除を入れる価値があります。
+ただし、その前に1点だけ重要です。
+
+現在の engine.py は、シミュレーション距離に edge.length_m を優先して使う実装になっています。つまり、シミュレーション側は正しい方向です。
+また edges.py も、新規導線作成時は payload.length_m を優先する形になっています。
+
+ただし、今の edges.py にはまだ弱点があります。
+
+if existing_edge:
+    return existing_edge
+
+ここで既存導線が見つかると、新しく送った length_m が反映されず、そのまま古い導線を返します。
+なので、まずここを修正した方がよいです。
+
+① existing_edge がある場合も length_m を更新する
+
+backend/app/api/routers/edges.py のこの部分：
+
+if existing_edge:
+    return existing_edge
+
+を、これに置き換えてください。
+
+if existing_edge:
+    updated = False
+
+    if payload_length_m is not None and payload_length_m > 0:
+        if existing_edge.length_m != payload_length_m:
+            existing_edge.length_m = payload_length_m
+            updated = True
+
+    if existing_edge.direction_type != payload.direction_type:
+        existing_edge.direction_type = payload.direction_type
+        updated = True
+
+    if existing_edge.width_m != payload.width_m:
+        existing_edge.width_m = payload.width_m
+        updated = True
+
+    if existing_edge.max_speed != payload.max_speed:
+        existing_edge.max_speed = payload.max_speed
+        updated = True
+
+    if existing_edge.capacity != payload.capacity:
+        existing_edge.capacity = payload.capacity
+        updated = True
+
+    if existing_edge.penalty_weight != payload.penalty_weight:
+        existing_edge.penalty_weight = payload.penalty_weight
+        updated = True
+
+    if existing_edge.enabled != payload.enabled:
+        existing_edge.enabled = payload.enabled
+        updated = True
+
+    if updated:
+        db.commit()
+        db.refresh(existing_edge)
+
+    return existing_edge
+
+これで、
+
+同じノード間の導線が既にある
+↓
+新しい length_m が送られる
+↓
+既存導線の長さを更新する
+
+になります。
+
+② 重複導線の検出エンドポイントを追加
+
+edges.py に以下を追加してください。
+場所は、@router.get("/{edge_id}") より前が安全です。
+
+@router.get("/duplicates")
+def list_duplicate_edges(project_id: int, db: Session = Depends(get_db)):
+    project = db.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Project not found.",
+        )
+
+    edges = (
+        db.query(MapEdge)
+        .filter(MapEdge.project_id == project_id)
+        .order_by(MapEdge.id.asc())
+        .all()
+    )
+
+    groups: dict[tuple[int, int], list[MapEdge]] = {}
+
+    for edge in edges:
+        key = tuple(sorted([edge.from_node_id, edge.to_node_id]))
+        groups.setdefault(key, []).append(edge)
+
+    duplicates = []
+
+    for key, group in groups.items():
+        if len(group) >= 2:
+            duplicates.append(
+                {
+                    "node_pair": key,
+                    "count": len(group),
+                    "edges": [
+                        {
+                            "id": edge.id,
+                            "from_node_id": edge.from_node_id,
+                            "to_node_id": edge.to_node_id,
+                            "length_m": edge.length_m,
+                            "enabled": edge.enabled,
+                        }
+                        for edge in group
+                    ],
+                }
+            )
+
+    return duplicates
+
+確認URL：
+
+http://127.0.0.1:8000/api/projects/1/edges/duplicates
+③ 重複導線の自動削除エンドポイント
+
+これも @router.get("/{edge_id}") より前に追加してください。
+
+@router.delete("/duplicates", status_code=status.HTTP_200_OK)
+def delete_duplicate_edges(project_id: int, db: Session = Depends(get_db)):
+    project = db.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Project not found.",
+        )
+
+    edges = (
+        db.query(MapEdge)
+        .filter(MapEdge.project_id == project_id)
+        .order_by(MapEdge.id.asc())
+        .all()
+    )
+
+    groups: dict[tuple[int, int], list[MapEdge]] = {}
+
+    for edge in edges:
+        key = tuple(sorted([edge.from_node_id, edge.to_node_id]))
+        groups.setdefault(key, []).append(edge)
+
+    deleted_ids: list[int] = []
+    kept_ids: list[int] = []
+
+    for group in groups.values():
+        if len(group) <= 1:
+            continue
+
+        # MVPでは、同一ノード間は1本だけ残す。
+        # 長さが一番短いものを正として残す。
+        keep = min(
+            group,
+            key=lambda edge: (
+                edge.length_m if edge.length_m is not None else float("inf"),
+                edge.id,
+            ),
+        )
+
+        kept_ids.append(keep.id)
+
+        for edge in group:
+            if edge.id == keep.id:
+                continue
+
+            deleted_ids.append(edge.id)
+            db.delete(edge)
+
+    db.commit()
+
+    return {
+        "deleted_count": len(deleted_ids),
+        "deleted_ids": deleted_ids,
+        "kept_ids": kept_ids,
+    }
+
+実行例：
+
+curl -X DELETE "http://127.0.0.1:8000/api/projects/1/edges/duplicates"
+④ 確認手順
+
+修正後、backend再起動：
+
+cd C:\Users\81803\Documents\PDF\warehouse-app\backend
+python -m uvicorn app.main:app --reload
+
+次に確認：
+
+http://127.0.0.1:8000/api/projects/1/edges/duplicates
+
+重複があれば削除：
+
+curl -X DELETE "http://127.0.0.1:8000/api/projects/1/edges/duplicates"
+
+その後、シミュレーションを再実行します。
+
+期待値としては、たとえばルートが：
+
+18 → 31 → 32
+
+で、導線が：
+
+18 → 31 = 20m
+31 → 32 = 30m
+
+なら、
+
+total_distance_m ≒ 50m
+
+になります。
+
+結論
+
+次にやるべき順番はこれです。
+
+1. existing_edge がある場合も length_m を更新
+2. 重複導線検出 endpoint 追加
+3. 重複導線削除 endpoint 追加
+4. シミュレーション再実行
+
+ここまで入れると、スケール反映まわりはかなり安定します。
+
+成功です。
+node間スケールはシミュレーションに反映されています。
+
+今回のタイムラインを見ると、距離はこうなっています。
+
+Node 18 → Node 31 : 21.88 m
+Node 31 → Node 32 : 30.00 m
+合計移動距離      : 51.88 m
+旋回停止時間      : 2.00 s
+合計時間          : 53.88 s
+
+つまり、以前のような 700m超 ではなく、更新済みの小さい距離で計算されています。
+
+ログ上でも、導線長が更新されています。
+
+edge #23 length_m = 20.0
+edge #25 length_m = 27.42
+edge #23 length_m = 21.88
+edge #25 length_m = 30.0
+
+その後、シミュレーションも正常に実行されています。
+
+POST /api/projects/1/mvp-simulation/run HTTP/1.1" 200 OK
+
+したがって、現時点では以下が成立しています。
+
+・edge.length_m の更新 OK
+・simulation engine が edge.length_m を使用 OK
+・total_distance_m に反映 OK
+・グラフ表示 OK
+今の状態評価
+
+かなり良いです。
+スケール反映問題は、ほぼ解決できています。
+
+残る課題はこれだけです。
+
+scaleRatio 自体の永続化
+
+今は edge.length_m はDBに保存されていますが、scaleRatio の値そのものは再読み込み後に初期化される可能性があります。
+
+次にやるなら、
+
+warehouse_maps.scale_ratio に現在の scaleRatio を保存
+MapEditorPage 読み込み時に scaleRatio を復元
+
+を入れると、スケール機能が完全に安定します。
+
+お願いします
+Thought for 23s
+
+了解です。次は scaleRatio を DB の warehouse_maps.scale_ratio に保存・復元 します。
+
+現在の MapEditorPage.tsx は scaleRatio が useState<number>(1) の一時値で、fetchAll() も project / nodes / edges だけを読んでいます。
+一方、過去ログでは PUT /api/projects/1/map/scale が存在し、warehouse_maps.scale_ratio が更新されています。
+
+1. MapEditorPage.tsx に型を追加
+
+type MapEdge = { ... } の下あたりに追加してください。
+
+type WarehouseMapInfo = {
+  id: number;
+  project_id: number;
+  image_path: string | null;
+  image_width: number | null;
+  image_height: number | null;
+  scale_ratio: number | null;
+  origin_x: number | null;
+  origin_y: number | null;
+};
+2. stateを追加
+
+今のここ：
+
+const [scaleRatio, setScaleRatio] = useState<number>(1);
+
+の近くに追加します。
+
+const [warehouseMap, setWarehouseMap] = useState<WarehouseMapInfo | null>(null);
+3. fetchAll() を修正
+
+現在はこの3つだけ取得しています。
+
+const [projectRes, nodesRes, edgesRes] = await Promise.all([
+  fetch(`${API_BASE}/api/projects/${numericProjectId}`, {
+    headers: { Accept: "application/json" },
+  }),
+  fetch(`${API_BASE}/api/projects/${numericProjectId}/nodes`, {
+    headers: { Accept: "application/json" },
+  }),
+  fetch(`${API_BASE}/api/projects/${numericProjectId}/edges`, {
+    headers: { Accept: "application/json" },
+  }),
+]);
+
+これを以下に変更してください。
+
+const [projectRes, nodesRes, edgesRes, mapRes] = await Promise.all([
+  fetch(`${API_BASE}/api/projects/${numericProjectId}`, {
+    headers: { Accept: "application/json" },
+  }),
+  fetch(`${API_BASE}/api/projects/${numericProjectId}/nodes`, {
+    headers: { Accept: "application/json" },
+  }),
+  fetch(`${API_BASE}/api/projects/${numericProjectId}/edges`, {
+    headers: { Accept: "application/json" },
+  }),
+  fetch(`${API_BASE}/api/projects/${numericProjectId}/map`, {
+    headers: { Accept: "application/json" },
+  }),
+]);
+
+次に、JSON取得部分を変更します。
+
+現在：
+
+const [projectJson, nodesJson, edgesJson] = await Promise.all([
+  projectRes.json(),
+  nodesRes.json(),
+  edgesRes.json(),
+]);
+
+setProject(projectJson);
+setNodes(nodesJson);
+setEdges(edgesJson);
+
+これに変更します。
+
+const [projectJson, nodesJson, edgesJson] = await Promise.all([
+  projectRes.json(),
+  nodesRes.json(),
+  edgesRes.json(),
+]);
+
+const mapJson: WarehouseMapInfo | null = mapRes.ok ? await mapRes.json() : null;
+
+setProject(projectJson);
+setNodes(nodesJson);
+setEdges(edgesJson);
+setWarehouseMap(mapJson);
+
+if (mapJson?.scale_ratio && mapJson.scale_ratio > 0) {
+  setScaleRatio(mapJson.scale_ratio);
+}
+4. スケール保存関数を追加
+
+handleScaleChange の下あたりに追加してください。
+
+const saveScaleRatio = async (value: number) => {
+  if (Number.isNaN(value) || value <= 0) {
+    setErrorMessage("スケール比率は0より大きい値を指定してください。");
+    return;
+  }
+
+  try {
+    setBusyMessage("スケール比率を保存しています...");
+    setErrorMessage("");
+
+    const response = await fetch(
+      `${API_BASE}/api/projects/${numericProjectId}/map/scale`,
+      {
+        method: "PUT",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          scale_ratio: value,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`スケール保存失敗: HTTP ${response.status}`);
+    }
+
+    const updatedMap: WarehouseMapInfo = await response.json();
+
+    setWarehouseMap(updatedMap);
+
+    if (updatedMap.scale_ratio && updatedMap.scale_ratio > 0) {
+      setScaleRatio(updatedMap.scale_ratio);
+    }
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "スケール比率の保存に失敗しました。";
+    setErrorMessage(message);
+  } finally {
+    setBusyMessage("");
+  }
+};
+5. 2点スケール適用時にDB保存する
+
+applyScaleFromSelectedNodes の中にある、
+
+const newScaleRatio = calibrationDistanceM / pixelDistance;
+setScaleRatio(newScaleRatio);
+
+の直後に、これを追加してください。
+
+await saveScaleRatio(newScaleRatio);
+
+つまりこうです。
+
+const newScaleRatio = calibrationDistanceM / pixelDistance;
+setScaleRatio(newScaleRatio);
+await saveScaleRatio(newScaleRatio);
+
+これで、2点から求めたスケールが warehouse_maps.scale_ratio に保存されます。
+
+6. 手入力用の保存ボタンを追加
+
+マップ設定の「スケール比率」input の下に追加してください。
+
+<button
+  onClick={() => saveScaleRatio(scaleRatio)}
+  style={styles.modeButton}
+>
+  スケール比率を保存
+</button>
+
+おすすめの配置はここです。
+
+<label style={styles.label}>
+  <span>スケール比率</span>
+  <input
+    type="number"
+    min={0.01}
+    step={0.01}
+    value={scaleRatio}
+    onChange={(e) => handleScaleChange(Number(e.target.value))}
+    style={styles.input}
+  />
+</label>
+
+<button
+  onClick={() => saveScaleRatio(scaleRatio)}
+  style={styles.modeButton}
+>
+  スケール比率を保存
+</button>
+7. backend側で GET /map が無い場合
+
+もし GET /api/projects/1/map が 404 になる場合は、backendに以下を追加します。
+
+対象例：
+
+backend/app/api/routers/maps.py
+
+または現在 map/upload や map/scale を定義しているファイル。
+
+@router.get("/api/projects/{project_id}/map")
+def get_warehouse_map(project_id: int, db: Session = Depends(get_db)):
+    project = db.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found.")
+
+    warehouse_map = (
+        db.query(WarehouseMap)
+        .filter(WarehouseMap.project_id == project_id)
+        .first()
+    )
+
+    if not warehouse_map:
+        return None
+
+    return warehouse_map
+
+ただし、既に PUT /api/projects/{id}/map/scale が動いていたログがあるので、map 系router自体は存在している可能性が高いです。
+
+確認手順
+
+backend / frontend 再起動後：
+
+cd C:\Users\81803\Documents\PDF\warehouse-app\backend
+python -m uvicorn app.main:app --reload
+cd C:\Users\81803\Documents\PDF\warehouse-app\frontend
+npm run dev
+
+確認：
+
+1. MapEditorで2点を選ぶ
+2. 実距離を入力
+3. 「選択2点からスケール適用」
+4. ページを再読み込み
+5. スケール比率が戻らず保持されていれば成功
+
+backendログにこれが出れば保存成功です。
+
+PUT /api/projects/1/map/scale HTTP/1.1" 200 OK

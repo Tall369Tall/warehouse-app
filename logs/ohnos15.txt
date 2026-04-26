@@ -1,0 +1,22 @@
+これからファイルへ一括で以下を適用します：Shiftキーの useEffect 追加、getMapPointFromMouse を生座標返しに変更、マウスイベント（move/down/up/leave）を拡張、クリック時のスナップをShiftで制御、ノードドラッグ用の onMouseDown/更新API、サイドバーに「マップ移動」ボタン追加、SVG に pan/drag 用イベント追加、直角プレビュー描画追加。これらを一度に適用します。
+
+Updated MapEditorPage.tsx and checked lines 160 to 420+198-11
+実装しました — MapEditorPage.tsx を更新済みです。
+
+Shiftスナップ: Shift 押下でスナップON/OFF を追加（isShiftPressed）。
+共通座標: getMapPointFromMouse を rawX/rawY を返すよう変更（ズーム/パン対応）。
+ノードドラッグ: ノードをドラッグで移動、離したら updateNodePosition で PUT 保存。
+パン: モード「マップ移動」を追加。SVGドラッグでパン（onMouseDown/onMouseMove/onMouseUp）。
+直角プレビュー: 導線追加時に L字プレビューを表示（視覚プレビューのみ）。
+SVGイベント統合: ガイド表示・スナップ表示をShift連動で統合、ノードの cursor 表示を改善。
+次の確認（推奨）:
+
+フロントを起動して動作確認してください。
+主要確認項目：Shiftでスナップ切替、ノードのドラッグ＆保存、モード「マップ移動」でパン、導線追加時の直角プレビュー。
+ローカルでの起動例:
+
+
+cd frontendnpm run dev
+続けて「ノードドラッグのクリック抑止（ドラッグでの誤クリック回避）」「直角導線を中間ノードとして保存する自動化」「追加のスナップ種類（45° 等）」を実装できます。どれを先に進めますか？
+
+GP

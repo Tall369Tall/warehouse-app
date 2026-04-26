@@ -1,0 +1,30 @@
+1点だけ軽い整理
+
+maps.py に同じ import が重複しています。
+
+from app.schemas.map import WarehouseMapResponse
+from app.schemas.map import WarehouseMapResponse, WarehouseMapScaleUpdate
+
+これは動作上は大きな問題ではありませんが、下の1行だけで十分です。
+
+from app.schemas.map import WarehouseMapResponse, WarehouseMapScaleUpdate
+次の確認
+
+backend / frontend を再起動して、Map Editor で確認してください。
+
+cd C:\Users\81803\Documents\PDF\warehouse-app\backend
+python -m uvicorn app.main:app --reload
+cd C:\Users\81803\Documents\PDF\warehouse-app\frontend
+npm run dev
+
+確認ポイントはこれです。
+
+1. スケール比率を入力
+2. 「スケール比率を保存」
+3. Networkで PUT /api/projects/1/map/scale が 200
+4. ページ再読み込み
+5. スケール比率が復元される
+6. 新規導線の length_m が小さい値で作成される
+7. シミュレーション結果の total_distance_m に反映される
+
+ここまで通れば、スケール設定・保存・導線長・シミュレーション距離 の流れは完成です。

@@ -2,6 +2,7 @@ import json
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import ProgrammingError
 
 from app.core.database import get_db
 from app.models.project import Project
@@ -61,14 +62,21 @@ def list_comparison_presets(project_id: int, db: Session = Depends(get_db)):
     project = db.query(Project).filter(Project.id == project_id).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found.")
+    try:
+        presets = (
+            db.query(ComparisonPreset)
+            .filter(ComparisonPreset.project_id == project_id)
+            .order_by(ComparisonPreset.id.asc())
+            .all()
+        )
+        return [_to_response_model(p) for p in presets]
+    except ProgrammingError as error:
+        db.rollback()
 
-    presets = (
-        db.query(ComparisonPreset)
-        .filter(ComparisonPreset.project_id == project_id)
-        .order_by(ComparisonPreset.id.asc())
-        .all()
-    )
-    return [_to_response_model(p) for p in presets]
+        if "comparison_presets" in str(error):
+            return []
+
+        raise
 
 
 @router.get("/{preset_id}", response_model=ComparisonPresetResponse)

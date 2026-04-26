@@ -1,0 +1,30 @@
+(.venv)  frontend  npm run dev
+
+> warehouse-frontend@0.0.1 dev
+> vite
+
+
+  VITE v5.4.21  ready in 370 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+0:35:43 [vite] Internal server error: Failed to resolve import "../components/simulation/DistanceTimeChart" from "src/pages/MvpSimulationPage.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/81803/Documents/PDF/warehouse-app/frontend/src/pages/MvpSimulationPage.tsx:3:30
+  18 |  import { useEffect, useMemo, useState } from "react";
+  19 |  import { Link, useParams } from "react-router-dom";
+  20 |  import DistanceTimeChart from "../components/simulation/DistanceTimeChart";
+     |                                 ^
+  21 |  const API_BASE = "http://127.0.0.1:8000";
+  22 |  const format = (value, digits = 2) => value.toFixed(digits);
+      at TransformPluginContext._formatError (file:///C:/Users/81803/Documents/PDF/warehouse-app/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41)
+      at TransformPluginContext.error (file:///C:/Users/81803/Documents/PDF/warehouse-app/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16)
+      at normalizeUrl (file:///C:/Users/81803/Documents/PDF/warehouse-app/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/81803/Documents/PDF/warehouse-app/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+      at async Promise.all (index 5)
+      at async TransformPluginContext.transform (file:///C:/Users/81803/Documents/PDF/warehouse-app/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7)
+      at async PluginContainer.transform (file:///C:/Users/81803/Documents/PDF/warehouse-app/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18)
+      at async loadAndTransform (file:///C:/Users/81803/Documents/PDF/warehouse-app/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27)
+0:35:43 [vite] Pre-transform error: Failed to resolve import "../components/simulation/DistanceTimeChart" from "src/pages/MvpSimulationPage.tsx". Does the file exist?

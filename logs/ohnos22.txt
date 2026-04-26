@@ -1,0 +1,678 @@
+2026-04-26 18:11:37,676 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:11:37,677 INFO sqlalchemy.engine.Engine [cached since 25.91s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 18:11:37,682 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:11:37,682 INFO sqlalchemy.engine.Engine [cached since 25.91s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 18:11:37,684 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:11:37,684 INFO sqlalchemy.engine.Engine [cached since 25.92s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 18:11:37,687 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 18:11:37,687 INFO sqlalchemy.engine.Engine [cached since 25.91s ago] {'project_id_1': 1, 'from_node_id_1': 32, 'to_node_id_1': 31, 'from_node_id_2': 31, 'to_node_id_2': 32, 'param_1': 1}
+2026-04-26 18:11:37,689 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:59199 - "POST /api/projects/1/edges HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\app\api\routers\edges.py", line 98, in create_edge
+    if payload.length_m is not None and payload.length_m > 0:
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\pydantic\main.py", line 856, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m'
+2026-04-26 18:11:58,592 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:11:58,593 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:11:58,593 INFO sqlalchemy.engine.Engine [cached since 46.83s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 18:11:58,594 INFO sqlalchemy.engine.Engine UPDATE map_nodes SET x=%(x)s, updated_at=now() WHERE map_nodes.id = %(map_nodes_id)s
+2026-04-26 18:11:58,594 INFO sqlalchemy.engine.Engine [generated in 0.00016s] {'x': 503.3594970703125, 'map_nodes_id': 32}
+2026-04-26 18:11:58,596 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 18:11:58,598 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:11:58,598 INFO sqlalchemy.engine.Engine SELECT map_nodes.id, map_nodes.project_id, map_nodes.node_type, map_nodes.name, map_nodes.x, map_nodes.y, map_nodes.capacity, map_nodes.service_time_sec, map_nodes.created_at, map_nodes.updated_at 
+FROM map_nodes 
+WHERE map_nodes.id = %(pk_1)s
+2026-04-26 18:11:58,598 INFO sqlalchemy.engine.Engine [cached since 29s ago] {'pk_1': 32}
+2026-04-26 18:11:58,600 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:62863 - "PUT /api/projects/1/nodes/32 HTTP/1.1" 200 OK
+2026-04-26 18:12:04,077 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:04,078 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:04,079 INFO sqlalchemy.engine.Engine [cached since 107.7s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:04,080 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:04,080 INFO sqlalchemy.engine.Engine [cached since 52.32s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 18:12:04,081 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:04,082 INFO sqlalchemy.engine.Engine [cached since 52.31s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 18:12:04,083 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:04,083 INFO sqlalchemy.engine.Engine [cached since 52.32s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 18:12:04,085 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 18:12:04,085 INFO sqlalchemy.engine.Engine [cached since 52.31s ago] {'project_id_1': 1, 'from_node_id_1': 31, 'to_node_id_1': 32, 'from_node_id_2': 32, 'to_node_id_2': 31, 'param_1': 1}
+2026-04-26 18:12:04,087 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:64677 - "POST /api/projects/1/edges HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\app\api\routers\edges.py", line 98, in create_edge
+    if payload.length_m is not None and payload.length_m > 0:
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\pydantic\main.py", line 856, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m'
+2026-04-26 18:12:07,854 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:07,854 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:07,854 INFO sqlalchemy.engine.Engine [cached since 111.5s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:07,856 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:07,856 INFO sqlalchemy.engine.Engine [cached since 56.09s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 18:12:07,856 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:07,856 INFO sqlalchemy.engine.Engine [cached since 56.09s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 18:12:07,857 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:07,857 INFO sqlalchemy.engine.Engine [cached since 56.09s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 18:12:07,858 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 18:12:07,858 INFO sqlalchemy.engine.Engine [cached since 56.08s ago] {'project_id_1': 1, 'from_node_id_1': 32, 'to_node_id_1': 31, 'from_node_id_2': 31, 'to_node_id_2': 32, 'param_1': 1}
+2026-04-26 18:12:07,860 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:52944 - "POST /api/projects/1/edges HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\app\api\routers\edges.py", line 98, in create_edge
+    if payload.length_m is not None and payload.length_m > 0:
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\pydantic\main.py", line 856, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m'
+2026-04-26 18:12:35,271 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:35,272 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:35,272 INFO sqlalchemy.engine.Engine [cached since 113.4s ago] {'project_id_1': 1, 'id_1': 23, 'param_1': 1}
+2026-04-26 18:12:35,273 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-26 18:12:35,274 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:35,274 INFO sqlalchemy.engine.Engine SELECT map_edges.id, map_edges.project_id, map_edges.from_node_id, map_edges.to_node_id, map_edges.direction_type, map_edges.length_m, map_edges.width_m, map_edges.max_speed, map_edges.capacity, map_edges.penalty_weight, map_edges.enabled, map_edges.created_at, map_edges.updated_at 
+FROM map_edges 
+WHERE map_edges.id = %(pk_1)s
+2026-04-26 18:12:35,274 INFO sqlalchemy.engine.Engine [cached since 113.4s ago] {'pk_1': 23}
+2026-04-26 18:12:35,275 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53838 - "PUT /api/projects/1/edges/23 HTTP/1.1" 200 OK
+2026-04-26 18:12:41,394 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:41,394 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:41,394 INFO sqlalchemy.engine.Engine [cached since 145s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:41,396 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:41,396 INFO sqlalchemy.engine.Engine [cached since 89.63s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 18:12:41,398 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:41,398 INFO sqlalchemy.engine.Engine [cached since 89.63s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 18:12:41,400 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:41,400 INFO sqlalchemy.engine.Engine [cached since 89.63s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 18:12:41,403 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 18:12:41,403 INFO sqlalchemy.engine.Engine [cached since 89.63s ago] {'project_id_1': 1, 'from_node_id_1': 31, 'to_node_id_1': 32, 'from_node_id_2': 32, 'to_node_id_2': 31, 'param_1': 1}
+2026-04-26 18:12:41,406 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:56699 - "POST /api/projects/1/edges HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\app\api\routers\edges.py", line 98, in create_edge
+    if payload.length_m is not None and payload.length_m > 0:
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\pydantic\main.py", line 856, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m'
+2026-04-26 18:12:51,804 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:51,805 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:51,805 INFO sqlalchemy.engine.Engine [cached since 155.4s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:51,806 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:51,806 INFO sqlalchemy.engine.Engine [cached since 100s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 18:12:51,807 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:51,807 INFO sqlalchemy.engine.Engine [cached since 100s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 18:12:51,808 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:51,809 INFO sqlalchemy.engine.Engine [cached since 100s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 18:12:51,809 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 18:12:51,810 INFO sqlalchemy.engine.Engine [cached since 100s ago] {'project_id_1': 1, 'from_node_id_1': 31, 'to_node_id_1': 32, 'from_node_id_2': 32, 'to_node_id_2': 31, 'param_1': 1}
+2026-04-26 18:12:51,811 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55952 - "POST /api/projects/1/edges HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\app\api\routers\edges.py", line 98, in create_edge
+    if payload.length_m is not None and payload.length_m > 0:
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\pydantic\main.py", line 856, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m'
+2026-04-26 18:12:54,374 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:54,374 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:54,375 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:54,375 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:54,375 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:54,376 INFO sqlalchemy.engine.Engine [cached since 158s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:54,376 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:54,376 INFO sqlalchemy.engine.Engine [cached since 158s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:54,376 INFO sqlalchemy.engine.Engine [cached since 158s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:54,377 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s ORDER BY map_nodes.id ASC
+2026-04-26 18:12:54,378 INFO sqlalchemy.engine.Engine [cached since 158s ago] {'project_id_1': 1}
+2026-04-26 18:12:54,378 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s ORDER BY map_edges.id ASC
+2026-04-26 18:12:54,379 INFO sqlalchemy.engine.Engine [cached since 158s ago] {'project_id_1': 1}
+2026-04-26 18:12:54,380 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55076 - "GET /api/projects/1 HTTP/1.1" 200 OK
+2026-04-26 18:12:54,382 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 18:12:54,383 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55800 - "GET /api/projects/1/nodes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51252 - "GET /api/projects/1/edges HTTP/1.1" 200 OK
+2026-04-26 18:12:56,321 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:56,321 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:56,322 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:56,322 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:56,323 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:56,323 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:56,323 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:56,323 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:56,324 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:56,325 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s ORDER BY map_edges.id ASC
+2026-04-26 18:12:56,326 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s ORDER BY map_nodes.id ASC
+2026-04-26 18:12:56,327 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'project_id_1': 1}
+2026-04-26 18:12:56,328 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'project_id_1': 1}
+2026-04-26 18:12:56,328 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:51252 - "GET /api/projects/1 HTTP/1.1" 200 OK
+2026-04-26 18:12:56,333 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 18:12:56,333 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55076 - "GET /api/projects/1/edges HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55800 - "GET /api/projects/1/nodes HTTP/1.1" 200 OK
+2026-04-26 18:12:56,339 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:56,340 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:56,341 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:56,344 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:56,344 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:12:56,345 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:56,345 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:56,345 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:12:56,346 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-26 18:12:56,346 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:12:56,348 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s ORDER BY map_nodes.id ASC
+2026-04-26 18:12:56,349 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'project_id_1': 1}
+INFO:     127.0.0.1:51252 - "GET /api/projects/1 HTTP/1.1" 200 OK
+2026-04-26 18:12:56,351 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s ORDER BY map_edges.id ASC
+2026-04-26 18:12:56,353 INFO sqlalchemy.engine.Engine [cached since 159.9s ago] {'project_id_1': 1}
+2026-04-26 18:12:56,356 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55800 - "GET /api/projects/1/nodes HTTP/1.1" 200 OK
+2026-04-26 18:12:56,359 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55076 - "GET /api/projects/1/edges HTTP/1.1" 200 OK
+2026-04-26 18:13:00,943 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-26 18:13:00,944 INFO sqlalchemy.engine.Engine SELECT projects.id AS projects_id, projects.name AS projects_name, projects.description AS projects_description, projects.created_at AS projects_created_at, projects.updated_at AS projects_updated_at 
+FROM projects 
+WHERE projects.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:13:00,944 INFO sqlalchemy.engine.Engine [cached since 164.5s ago] {'id_1': 1, 'param_1': 1}
+2026-04-26 18:13:00,945 INFO sqlalchemy.engine.Engine SELECT warehouse_maps.id AS warehouse_maps_id, warehouse_maps.project_id AS warehouse_maps_project_id, warehouse_maps.image_path AS warehouse_maps_image_path, warehouse_maps.image_width AS warehouse_maps_image_width, warehouse_maps.image_height AS warehouse_maps_image_height, warehouse_maps.scale_ratio AS warehouse_maps_scale_ratio, warehouse_maps.origin_x AS warehouse_maps_origin_x, warehouse_maps.origin_y AS warehouse_maps_origin_y, warehouse_maps.created_at AS warehouse_maps_created_at, warehouse_maps.updated_at AS warehouse_maps_updated_at 
+FROM warehouse_maps 
+WHERE warehouse_maps.project_id = %(project_id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:13:00,945 INFO sqlalchemy.engine.Engine [cached since 109.2s ago] {'project_id_1': 1, 'param_1': 1}
+2026-04-26 18:13:00,947 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:13:00,947 INFO sqlalchemy.engine.Engine [cached since 109.2s ago] {'project_id_1': 1, 'id_1': 31, 'param_1': 1}
+2026-04-26 18:13:00,949 INFO sqlalchemy.engine.Engine SELECT map_nodes.id AS map_nodes_id, map_nodes.project_id AS map_nodes_project_id, map_nodes.node_type AS map_nodes_node_type, map_nodes.name AS map_nodes_name, map_nodes.x AS map_nodes_x, map_nodes.y AS map_nodes_y, map_nodes.capacity AS map_nodes_capacity, map_nodes.service_time_sec AS map_nodes_service_time_sec, map_nodes.created_at AS map_nodes_created_at, map_nodes.updated_at AS map_nodes_updated_at 
+FROM map_nodes 
+WHERE map_nodes.project_id = %(project_id_1)s AND map_nodes.id = %(id_1)s 
+ LIMIT %(param_1)s
+2026-04-26 18:13:00,949 INFO sqlalchemy.engine.Engine [cached since 109.2s ago] {'project_id_1': 1, 'id_1': 32, 'param_1': 1}
+2026-04-26 18:13:00,951 INFO sqlalchemy.engine.Engine SELECT map_edges.id AS map_edges_id, map_edges.project_id AS map_edges_project_id, map_edges.from_node_id AS map_edges_from_node_id, map_edges.to_node_id AS map_edges_to_node_id, map_edges.direction_type AS map_edges_direction_type, map_edges.length_m AS map_edges_length_m, map_edges.width_m AS map_edges_width_m, map_edges.max_speed AS map_edges_max_speed, map_edges.capacity AS map_edges_capacity, map_edges.penalty_weight AS map_edges_penalty_weight, map_edges.enabled AS map_edges_enabled, map_edges.created_at AS map_edges_created_at, map_edges.updated_at AS map_edges_updated_at 
+FROM map_edges 
+WHERE map_edges.project_id = %(project_id_1)s AND map_edges.enabled = true AND (map_edges.from_node_id = %(from_node_id_1)s AND map_edges.to_node_id = %(to_node_id_1)s OR map_edges.from_node_id = %(from_node_id_2)s AND map_edges.to_node_id = %(to_node_id_2)s) 
+ LIMIT %(param_1)s
+2026-04-26 18:13:00,952 INFO sqlalchemy.engine.Engine [cached since 109.2s ago] {'project_id_1': 1, 'from_node_id_1': 31, 'to_node_id_1': 32, 'from_node_id_2': 32, 'to_node_id_2': 31, 'param_1': 1}
+2026-04-26 18:13:00,953 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:55076 - "POST /api/projects/1/edges HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 70, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\app\api\routers\edges.py", line 98, in create_edge
+    if payload.length_m is not None and payload.length_m > 0:
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\81803\Documents\PDF\warehouse-app\backend\.venv\Lib\site-packages\pydantic\main.py", line 856, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'MapEdgeCreate' object has no attribute 'length_m'

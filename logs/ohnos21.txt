@@ -1,0 +1,29 @@
+バックエンドの edges ルータを開いて、create_edge の挙動を修正します。
+
+Searched for files matching edges.py and checked edges.py
+次に作業TODOを更新します。
+
+To Do 項目を 2 件追加しました
+
+次に backend と frontend の該当コードをパッチします。変更点: (1) backend の create_edge が payload.length_m を優先する、(2) frontend の updateNodePosition でノード移動後に接続エッジの length_m を再計算して PUT します。
+
+Updated edges.py while generating a patch
+MapEditorPage の updateNodePosition を確認します。
+
+Reviewed MapEditorPage.tsx and modified edges.py+61-2
+実装してパッチを当てました。次の2点を修正済みです。
+
+バックエンド: edges.py — create_edge がまず payload.length_m を優先し、payload に正の length_m があれば map の scale_ratio が未設定でも作成できるようにしました。
+フロント: MapEditorPage.tsx — updateNodePosition 実行後に、そのノードに接続する導線を再計算して length_m を PUT で保存し、ローカル state を更新する処理を追加しました。
+次にやること（簡潔）
+
+ローカルでサーバーを再起動して挙動確認してください。確認項目:
+新規導線作成時に送った length_m が DB に反映されるか（Network / backendログ）
+ノード移動後に接続導線に対して PUT が発行され、length_m が更新されるか
+再起動コマンド例:
+
+
+# backend (プロジェクトルート/backend から)python -m uvicorn app.main:app --reload# frontend (プロジェクトルート/frontend から)npm run dev
+他に希望があれば教えてください。たとえば warehouse_map.scale_ratio をバックエンドに保存して永続化する変更や、ノード移動時の更新を最適化（差分のみ更新、トランザクション化）など対応できます。どれを優先しますか？
+
+G

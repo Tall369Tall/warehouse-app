@@ -4,6 +4,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
 import SimulationComparisonPage from "./pages/SimulationComparisonPage";
 import MapEditorPage from "./pages/MapEditorPage";
+import MvpSimulationPage from "./pages/MvpSimulationPage";
 
 const App: React.FC = () => {
   return (
@@ -19,6 +20,10 @@ const App: React.FC = () => {
         <Route
           path="/projects/:projectId/map-editor"
           element={<MapEditorPage />}
+        />
+        <Route
+          path="/projects/:projectId/mvp-simulation"
+          element={<MvpSimulationPage />}
         />
       </Routes>
     </BrowserRouter>

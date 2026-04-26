@@ -126,6 +126,12 @@ const ProjectDetailPage: React.FC = () => {
                 >
                   マップ作成へ進む
                 </Link>
+                <Link
+                  to={`/projects/${project.id}/mvp-simulation`}
+                  style={{ ...styles.button, ...styles.primaryButton }}
+                >
+                  MVP単一ロボットへ進む
+                </Link>
               </div>
             </section>
           </>

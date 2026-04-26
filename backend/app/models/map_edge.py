@@ -19,6 +19,12 @@ class MapEdge(Base, TimestampMixin):
     max_speed: Mapped[float | None] = mapped_column(Float, nullable=True)
     capacity: Mapped[int | None] = mapped_column(Integer, nullable=True)
     penalty_weight: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # edge_type can be 'straight' or 'arc'
+    edge_type: Mapped[str] = mapped_column(String(32), nullable=False, default="straight")
+    control_x: Mapped[float | None] = mapped_column(Float, nullable=True)
+    control_y: Mapped[float | None] = mapped_column(Float, nullable=True)
+    curve_radius_m: Mapped[float | None] = mapped_column(Float, nullable=True)
+    curve_speed_factor: Mapped[float | None] = mapped_column(Float, nullable=True, default=1.0)
     enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
     project = relationship("Project", back_populates="map_edges")

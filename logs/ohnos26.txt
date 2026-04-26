@@ -1,0 +1,94 @@
+はい、状況がかなり見えてきました。
+スケール反映自体は成功しています。 ログ上では、edge #23 が 20.0m に更新され、その後 21.8815m に再更新されています。さらに新規作成された edge #25 は length_m: 30.0 で 201 Created になっています。
+
+ただし、グラフの結果がまだ大きい理由は、おそらく次のどちらかです。
+
+可能性1：シミュレーションが古い導線を使っている
+
+スクリーンショットでは、
+
+Node 18 → Node 31 : 304.88m
+Node 31 → Node 32 : 約418m
+合計 : 722.88m
+
+になっています。
+
+でもログでは、少なくとも edge #23 は 21.88m、新規 edge #25 は 30.0m で保存されています。
+つまり、DB上に同じノード間の古い重複導線が残っていて、シミュレーション側がそちらを拾っている可能性があります。
+
+まず保存済み導線一覧で、同じ組み合わせが複数ないか確認してください。
+
+18 → 31
+31 → 32
+32 → 31
+31 → 18
+
+古い長い導線が残っていれば削除します。
+
+可能性2：シミュレーションエンジンが edge.length_m を使っていない
+
+もう1つは、mvp_simulation 側で保存済みの edge.length_m ではなく、
+
+ノード座標のピクセル距離
+
+から再計算している可能性です。
+
+この場合、edges.length_m をいくら更新しても、シミュレーション結果には反映されません。
+
+修正方針はこれです。
+
+シミュレーション時の距離 = MapEdge.length_m を優先
+MapEdge.length_m がなければ座標距離で補完
+修正すべき場所
+
+おそらくこのあたりです。
+
+backend/app/simulation_core/engine.py
+
+または
+
+backend/app/api/routers/mvp_simulations.py
+
+そこで、区間距離を計算している箇所を探してください。
+
+distance
+length
+length_m
+
+もしこうなっていたら：
+
+segment_distance = calculate_distance(from_node, to_node)
+
+これを、次の考え方に変えます。
+
+segment_distance = edge.length_m
+具体的な修正イメージ
+def find_edge_between(edges, from_node_id, to_node_id):
+    for edge in edges:
+        if edge.from_node_id == from_node_id and edge.to_node_id == to_node_id:
+            return edge
+
+        if (
+            edge.direction_type == "bidirectional"
+            and edge.from_node_id == to_node_id
+            and edge.to_node_id == from_node_id
+        ):
+            return edge
+
+    return None
+
+区間処理で：
+
+edge = find_edge_between(edges, from_node.id, to_node.id)
+
+if edge and edge.length_m is not None:
+    segment_distance = edge.length_m
+else:
+    segment_distance = calculate_distance(from_node, to_node)
+まず確認すること
+
+1つだけ確認してください。
+
+保存済み導線一覧で、18 → 31 と 31 → 32 の導線長はいくつになっていますか？
+
+ここで 20m や 30m になっているのに、シミュレーションだけ 304m になるなら、原因は simulation_core が edge.length_m を使っていない で確定です。

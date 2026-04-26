@@ -1,0 +1,48 @@
+これから以下をパッチ適用します：1) 共有の重複削除サービス追加、2) edges.py の重複エンドポイントをモジュールレベルへ移動してサービスを利用、3) maps.py にレガシー送信検出の警告ヘッダとAPI説明追加、4) schemas/map.py にフィールド説明追加、5) main.py に起動時の自動重複削除スレッド追加、6) config.py に設定追加、7) フロントエンドに手動重複削除UIを追加します。作業を実行します。
+
+Modified 7 files and searched for saveScaleRatio+321-113
+作業完了報告 — 簡単な API ドキュメント追記、レガシー送信の警告、重複導線の自動削除（cron）とフロント UI を追加しました。
+
+変更ファイル（主要）
+
+追加: edge_cleanup.py — 重複導線の検出・削除ロジック（再利用可能なサービス）
+更新: edges.py — 重複エンドポイントをモジュールレベル化してサービスを利用
+更新: maps.py — PUT /map/scale に summary/description を追加、レガシー送信検出時に X-WarehouseMap-Warning ヘッダで警告を返すように変更（既存 import の重複も修正）
+更新: map.py — WarehouseMapScaleUpdate にフィールド説明（deprecation 注意）を追加（OpenAPI に反映）
+更新: config.py — 自動削除を制御する設定 AUTO_CLEAN_DUPLICATES / DUPLICATE_CLEAN_INTERVAL_SECONDS を追加
+更新: main.py — アプリ起動時に自動重複削除ワーカースレッドを起動（設定で有効化）
+更新: MapEditorPage.tsx — サイドバーに「重複導線を検出 / 削除」ボタンを追加、削除結果でローカル state を更新。X-WarehouseMap-Warning ヘッダを検出して UI に表示するように変更。
+やったこと（要点）
+
+PUT /api/projects/{id}/map/scale でレガシー形式（point1/point2/real_distance_m）を受け取ると、正常動作は維持しつつレスポンスヘッダ X-WarehouseMap-Warning を返します（OpenAPI の summary/description にも注記）。フロントはこのヘッダを検出してユーザーに警告表示します。
+重複導線の検出・削除ロジックを共通サービスに切り出しました。これを既存の GET/DELETE /api/projects/{id}/edges/duplicates で利用します。
+アプリ起動時にバックグラウンドワーカー（デーモンスレッド）を起動し、設定で有効にすると定期的に全プロジェクトの重複導線を削除します（最短の導線を残す）。
+Map Editor に手動で検出/削除する UI を追加しました（削除後はフロントの edges state を更新）。
+有効化・検証手順（短く）
+
+backend 側で自動削除を有効にする（任意）: backend フォルダに .env を置くか環境変数を設定：
+.env（backend 配下）に追記例:
+
+AUTO_CLEAN_DUPLICATES=trueDUPLICATE_CLEAN_INTERVAL_SECONDS=3600
+PowerShell 一時設定例:
+
+$Env:AUTO_CLEAN_DUPLICATES = "true"$Env:DUPLICATE_CLEAN_INTERVAL_SECONDS = "3600"python -m uvicorn app.main:app --reload
+サーバ再起動:
+
+# backendcd backendpython -m uvicorn app.main:app --reload# frontendcd frontendnpm run dev
+スケール警告の確認:
+legacy ペイロードを送って確認（例: point1/point2/real_distance_m を PUT）すると、レスポンスヘッダ X-WarehouseMap-Warning が返ります。ブラウザの Network タブで確認できます。Map Editor では保存時にヘッダを検出して警告を表示します。
+手動重複削除の確認:
+Map Editor のサイドバーで「重複導線を検出」を押す → 結果が出ます（コンソールにも詳細）。見つかったら「重複導線を削除 (手動)」で削除できます。削除後はフロントの導線一覧から削除済みIDが取り除かれます。
+自動削除の確認:
+AUTO_CLEAN_DUPLICATES=true にしておくと、起動後ワーカーが interval ごとに実行され、削除が発生した場合はバックエンドログに記録されます（ログに "Auto duplicate cleanup" のような行が出ます）。
+注意事項 / 次の提案
+
+自動削除は既存データを削除するため、本番運用では事前にバックアップを推奨します。必要なら削除前にメール通知や保留フラグ付与を追加できます。
+API ドキュメント（README 等）に短い追補を入れることも可能です（必要なら私が追加します）。
+小さなリファクタ（edges.py に残っていたネストされたルートの整理）は行いましたが、該当ルータを一度手動で確認してください（想定どおり import/起動されることを確認して下さい）。
+次に何をしますか？
+
+自動削除を本番で有効化するための安全策（dry-run モード、ログ、通知）を追加しますか？
+あるいは私が API ドキュメント（README など）に短いセクションを追記しましょうか？
+必要ならすぐ続けます。

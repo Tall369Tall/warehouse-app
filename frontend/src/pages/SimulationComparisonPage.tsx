@@ -126,29 +126,11 @@ const SimulationComparisonPage: React.FC = () => {
   const [presetLoading, setPresetLoading] = useState(false);
 
   const fetchPresets = async (targetProjectId: number) => {
-    try {
-      setPresetLoading(true);
-
-      const response = await fetch(
-        `${API_BASE}/api/projects/${targetProjectId}/comparison-presets`,
-        {
-          headers: {
-            Accept: "application/json",
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const data: ComparisonPreset[] = await response.json();
-      setPresets(data);
-    } catch (error) {
-      console.error("プリセット取得エラー:", error);
-    } finally {
-      setPresetLoading(false);
-    }
+    // comparison_presets は MVP のコア機能ではないため、当面フロントからの取得を無効化します。
+    // DB にテーブルがない環境で 500 エラーを出すため、空配列を返すように変更しています。
+    setPresetLoading(false);
+    setPresets([]);
+    return;
   };
 
   const handleApplyPreset = (preset: ComparisonPreset) => {
@@ -159,52 +141,9 @@ const SimulationComparisonPage: React.FC = () => {
   };
 
   const handleSavePreset = async () => {
-    try {
-      const robotCounts = parseRobotCounts(robotCountsInput);
-      if (robotCounts.length === 0) {
-        throw new Error("保存する比較台数がありません。");
-      }
-
-      const response = await fetch(
-        `${API_BASE}/api/projects/${projectId}/comparison-presets`,
-        {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: presetName,
-            robot_speed_mps: robotSpeed,
-            robot_counts: robotCounts,
-            target_max_delay_count: targetMaxDelayCount,
-            target_max_avg_wait_time_sec: null,
-          }),
-        }
-      );
-
-      if (!response.ok) {
-        let detail = `HTTP ${response.status}`;
-        try {
-          const errJson = await response.json();
-          if (errJson?.detail) {
-            detail =
-              typeof errJson.detail === "string"
-                ? errJson.detail
-                : JSON.stringify(errJson.detail);
-          }
-        } catch {
-          // ignore
-        }
-        throw new Error(detail);
-      }
-
-      await fetchPresets(projectId);
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "プリセット保存に失敗しました。";
-      setErrorMessage(message);
-    }
+    // MVP では比較プリセットの保存を無効化しています。
+    setErrorMessage("比較プリセット機能はMVPで無効化されています。");
+    return;
   };
 
   useEffect(() => {
